@@ -2,3 +2,6 @@ config.js
 node_modules
 data
 scratch.txt
+
+# local data
+/data/
