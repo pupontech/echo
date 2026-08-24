@@ -95,8 +95,29 @@ Echo has a few presets you can use instead of having to write the `getId` and `f
     feed: "http://exampleuser.status.lol/feed",
     categories: ["status"],
     transform: presets.statuslol,
+},
+{
+    name: "Ghost blog",
+    feed: "https://example.com/rss/",
+    categories: ["blog"],
+    transform: presets.ghost,
 }
 ```
+
+> **Note on Ghost feeds:** Ghost RSS feeds use `<guid>` rather than `<id>` for the item identifier, so use the `ghost` preset (or a custom `getId: (data) => data.guid`) — the `default` preset will produce `undefined` IDs.
+
+> **Note on Mastodon-compatible servers:** Echo works with any Mastodon-API-compatible server, including [GoToSocial](https://gotosocial.org/), Pleroma, and Akkoma. The config key for the server URL is **`instance`** (not `instanceUrl`):
+
+```js
+services: {
+    mastodon: {
+        instance: 'https://gotosocial.example.com',
+        accessToken: 'YOUR_TOKEN',
+        visibility: 'public'
+    }
+}
+```
+
 
 You can define the body of your post in `format` to make your posts look exactly how you want. For ease, Echo includes `helpers.js` with some helper libraries.
 
